@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Loading State -->
+  <div id="loading" class="overlay">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Error Message -->
+  <div id="error-message" class="hidden"></div>
+
+  <!-- Main App Container -->
+  <div id="app" class="container">
+    <!-- Header -->
+    <header class="main-header">
+      <h1>Trip Manager</h1>
+      <nav class="main-nav">
+        <button id="new-trip-btn" class="btn btn-primary">+ New Trip</button>
+        <button id="settings-btn" class="btn btn-secondary">Settings</button>
+      </nav>
+    </header>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">✈️</div>
+      <h2>No trips yet</h2>
+      <p>Start by creating your first trip!</p>
+      <button id="create-first-trip-btn" class="btn btn-primary">Create Trip</button>
+    </div>
+
+    <!-- Trips List -->
+    <main id="trips-list" class="trip-list hidden">
+      <div id="trips-container" class="trips-container"></div>
+    </main>
+
+    <!-- Trip Modal -->
+    <div id="trip-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Trip Details</h2>
+          <button class="close-btn" data-dismiss="#trip-modal">×</button>
+        </div>
+        
+        <!-- Trip Form -->
+        <form id="trip-form" class="modal-body hidden">
+          <div class="form-group">
+            <label for="trip-title">Trip Title *</label>
+            <input type="text" id="trip-title" name="title" required placeholder="e.g., Summer Road Trip">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trip-description">Description</label>
+              <textarea id="trip-description" name="description" rows="3" placeholder="Trip notes..."></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="trip-status">Status</label>
+              <select id="trip-status" name="status">
+                <option value="planning">Planning</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Leader Info (visible to all, but only leader can edit) -->
+          <div class="form-group">
+            <label for="leader-id">Trip Leader ID *</label>
+            <input type="text" id="leader-id" name="leader_id" required placeholder="Enter your user ID">
+          </div>
+
+          <!-- Flying Documents Section -->
+          <fieldset class="section-box">
+            <legend>Flying Documents</legend>
+            
+            <div class="doc-list" id="flying-docs-list">
+              <!-- Document items will be rendered here -->
+              <button type="button" class="btn btn-add doc-add-btn" data-section="flying_documents">
+                + Add Document
+              </button>
+            </div>
+
+            <!-- Flying Documents Form -->
+            <form id="flying-docs-form" class="hidden">
+              <div class="form-group">
+                <label for="doc-title">Document Title *</label>
+                <input type="text" id="doc-title" name="title" required placeholder="e.g., Flight Itinerary">
+              </div>
+
+              <div class="form-group">
+                <label for="doc-category">Category</label>
+                <select id="doc-category" name="category">
+                  <option value="itinerary">Itinerary</option>
+                  <option value="booking">Booking Confirmation</option>
+                  <option value="contract">Contract</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="doc-description">Description</label>
+                <input type="text" id="doc-description" name="description" placeholder="Optional notes...">
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Add Document</button>
+            </form>
+          </fieldset>
+
+          <!-- Itinerary Section -->
+          <fieldset class="section-box">
+            <legend>Itinerary (Trip Legs)</legend>
+            
+            <div class="doc-list" id="itinerary-list">
+              <button type="button" class="btn btn-add doc-add-btn" data-section="itinerary_entries">
+                + Add Trip Leg
+              </button>
+            </div>
+
+            <!-- Itinerary Form -->
+            <form id="itinerary-form" class="hidden">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dest-id">Destination ID *</label>
+                  <input type="text" id="dest-id" name="destination_id" required placeholder="Enter destination ID">
+                </div>
+
+                <div class="form-group">
+                  <label for="trip-entry-type">Type</label>
+                  <select id="trip-entry-type" name="type">
+                    <option value="flight">Flight</option>
+                    <option value="train">Train</option>
+                    <option value="hotel">Hotel</option>
+                    <option value="transfer">Transfer</option>
+                    <option value="activity">Activity</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="travel-date">Travel Date *</label>
+                  <input type="date" id="travel-date" name="travel_date" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="duration-hours">Duration (hours)</label>
+                  <input type="number" id="duration-hours" name="duration_hours" min="0" max="168">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="airline">Airline</label>
+                  <input type="text" id="airline" name="airline" placeholder="e.g., Delta Airlines">
+                </div>
+
+                <div class="form-group">
+                  <label for="flight-number">Flight Number</label>
+                  <input type="text" id="flight-number" name="flight_number" placeholder="e.g., DL1234">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Add Trip Leg</button>
+            </form>
+          </fieldset>
+
+          <!-- Participants Section -->
+          <fieldset class="section-box">
+            <legend>Participants (Travelers)</legend>
+            
+            <div class="doc-list" id="participants-list">
+              <button type="button" class="btn btn-add doc-add-btn" data-section="participants">
+                + Add Traveler
+              </button>
+            </div>
+
+            <!-- Participants Form -->
+            <form id="participants-form" class="hidden">
+              <div class="form-group">
+                <label for="traveler-name">Full Name *</label>
+                <input type="text" id="traveler-name" name="name" required placeholder="e.g., John Smith">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="relationship-type">Relationship</label>
+                  <select id="relationship-type" name="relationship_type">
+                    <option value="adult">Adult</option>
+                    <option value="parent">Parent/Child</option>
+                    <option value="child">Child</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="display: contents;">
+                  <input type="checkbox" id="is-traveler" name="is_traveler" checked>
+                  <label for="is-traveler">Is a traveler (needs boarding pass?)</label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone-number">Phone Number</label>
+                  <input type="tel" id="phone-number" name="phone_number" placeholder="e.g., +1-555-123-4567">
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="john@example.com">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Add Traveler</button>
+            </form>
+          </fieldset>
+
+          <!-- Participants List (for viewing) -->
+          <div id="participants-view-section" class="hidden">
+            <h3>Travelers</h3>
+            <ul id="participants-view-list"></ul>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" data-dismiss="#trip-modal">Cancel</button>
+            <button type="submit" form="trip-form" class="btn btn-primary">Save Trip</button>
+          </div>
+        </form>
+
+        <!-- View Mode -->
+        <div id="modal-view-content" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

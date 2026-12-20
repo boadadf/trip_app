@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#4A90D9">
+  <title>Trip App</title>
+  
+  <!-- Modern fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- App container -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">✈️ TripApp</h1>
+      <button id="menu-btn" class="menu-toggle" aria-label="Open menu">☰</button>
+    </header>
+
+    <!-- Main content area -->
+    <main id="app-content" class="app-content"></main>
+
+    <!-- Mobile navigation (bottom bar) -->
+    <nav class="mobile-nav">
+      <button id="btn-home" class="nav-btn active" data-view="home" title="Home">🏠</button>
+      <button id="btn-trips" class="nav-btn" data-view="trips" title="Trips">✈️</button>
+    </nav>
+
+    <!-- Notifications -->
+    <div id="notification-area" class="notification-area"></div>
+  </div>
+
+  <!-- Templates (embedded for offline support) -->
+  <template id="tpl-new-trip">
+    <form class="modal-form modal--new-trip" data-modal data-target="#app-content">
+      <header class="modal-header">
+        <h2>Create New Trip</h2>
+        <button type="button" class="modal-close" aria-label="Close">×</button>
+      </header>
+      <div class="form-body">
+        <!-- Title input -->
+        <div class="form-group">
+          <label for="trip-title" class="form-label">Trip Title *</label>
+          <input type="text" id="trip-title" name="title" required placeholder="e.g., Family Beach Vacation 2027">
+        </div>
+
+        <!-- Description textarea -->
+        <div class="form-group">
+          <label for="trip-description" class="form-label">Description</label>
+          <textarea id="trip-description" name="description" rows="4" placeholder="Add notes about the trip..."></textarea>
+        </div>
+
+        <!-- Status radio buttons -->
+        <div class="form-group form-group--radio">
+          <span class="form-label">Trip Status</span>
+          <div class="form-radio-list">
+            <label class="form-radio">
+              <input type="radio" name="trip-status" value="planning" checked>
+              <span class="form-radio__text">Planning</span>
+            </label>
+            <label class="form-radio">
+              <input type="radio" name="trip-status" value="active">
+              <span class="form-radio__text">Active</span>
+            </label>
+            <label class="form-radio">
+              <input type="radio" name="trip-status" value="completed">
+              <span class="form-radio__text">Completed</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Leader input -->
+        <div class="form-group">
+          <label for="trip-leader" class="form-label">Trip Leader (Biometric ID)</label>
+          <input type="text" id="trip-leader" name="leader_id" required placeholder="Enter your biometric ID">
+        </div>
+
+        <!-- Action buttons -->
+        <div class="form-actions">
+          <button type="button" class="btn btn--secondary" data-action="cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary">Create Trip</button>
+        </div>
+      </div>
+    </form>
+  </template>
+
+  <!-- App script -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
