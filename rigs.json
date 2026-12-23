@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rigs": {
+    "trip_app": {
+      "git_url": "file:///mnt/d/git/trip-app",
+      "added_at": "2026-12-20T12:46:39.915244934+01:00",
+      "beads": {
+        "repo": "",
+        "prefix": "trip"
+      }
+    }
+  }
+}

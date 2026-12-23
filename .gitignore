@@ -1,0 +1,12 @@
+# Logs
+*.log
+.trash
+
+# Environment files
+.env
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo

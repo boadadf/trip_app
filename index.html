@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trip App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus,
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+        }
+        
+        .results {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #e8f4fc;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .results h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .results ul {
+            padding-left: 20px;
+        }
+        
+        .results li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📌 Trip App</h1>
+        
+        <div class="form-group">
+            <label for="profile-name">Profile Name</label>
+            <input type="text" id="profile-name" placeholder="Enter name" />
+        </div>
+        
+        <div class="form-group">
+            <label for="profile-age">Age</label>
+            <input type="number" id="profile-age" min="18" max="120" placeholder="Enter age" />
+        </div>
+        
+        <div class="form-group">
+            <label for="profile-interests">Interests</label>
+            <textarea id="profile-interests" placeholder="Enter interests (comma-separated)"></textarea>
+        </div>
+        
+        <button onclick="addProfile()">Add Profile</button>
+        
+        <div class="form-group" style="margin-top: 30px;">
+            <label for="itinerary-date">Date</label>
+            <input type="date" id="itinerary-date" />
+        </div>
+        
+        <div class="form-group">
+            <label for="itinerary-location">Location</label>
+            <input type="text" id="itinerary-location" placeholder="Enter location" />
+        </div>
+        
+        <div class="form-group">
+            <label for="itinerary-details">Details</label>
+            <textarea id="itinerary-details" placeholder="Enter details"></textarea>
+        </div>
+        
+        <button onclick="addItinerary()">Add Itinerary</button>
+        
+        <div class="results" id="results" style="display: none;"></div>
+    </div>
+
+    <script>
+        // Store data in memory (will be saved to server on form submit)
+        let profiles = [];
+        let itineraries = [];
+
+        // Add profile
+        function addProfile() {
+            const name = document.getElementById('profile-name').value.trim();
+            const age = parseInt(document.getElementById('profile-age').value);
+            const interests = document.getElementById('profile-interests').value.trim();
+            
+            if (!name || age < 18) {
+                alert('Name and age are required!');
+                return;
+            }
+            
+            profiles.push({
+                id: Date.now(),
+                name,
+                age,
+                interests
+            });
+            
+            updateResults();
+            
+            // Reset form
+            document.getElementById('profile-name').value = '';
+            document.getElementById('profile-age').value = '';
+            document.getElementById('profile-interests').value = '';
+        }
+        
+        // Add itinerary
+        function addItinerary() {
+            const date = document.getElementById('itinerary-date').value;
+            const location = document.getElementById('itinerary-location').value.trim();
+            const details = document.getElementById('itinerary-details').value.trim();
+            
+            if (!date || !location) {
+                alert('Date and location are required!');
+                return;
+            }
+            
+            itineraries.push({
+                id: Date.now(),
+                date,
+                location,
+                details
+            });
+            
+            updateResults();
+            
+            // Reset form
+            document.getElementById('itinerary-date').value = '';
+            document.getElementById('itinerary-location').value = '';
+            document.getElementById('itinerary-details').value = '';
+        }
+        
+        // Update results section
+        function updateResults() {
+            const results = document.getElementById('results');
+            results.style.display = 'block';
+            
+            results.innerHTML = `<h2>📋 Data</h2><ul>`;
+            
+            if (profiles.length > 0) {
+                results.innerHTML += `<li><strong>Profiles:</strong><br>`;
+                profiles.forEach(p => {
+                    results.innerHTML += `<span style='font-weight: bold;'>• ${p.name} (${p.age})</span> - ${p.interests || 'No interests'}<br>`;
+                });
+            }
+            
+            if (itineraries.length > 0) {
+                results.innerHTML += `<li><strong>Itineraries:</strong><br>`;
+                itineraries.forEach(i => {
+                    results.innerHTML += `<span style='font-weight: bold;'>• ${i.date} - ${i.location}</span> - ${i.details || 'No details'}<br>`;
+                });
+            }
+            
+            results.innerHTML += `</ul>`;
+        }
+        
+        // Initial load
+        window.onload = updateResults;
+    </script>
+</body>
+</html>
