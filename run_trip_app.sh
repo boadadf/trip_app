@@ -6,13 +6,14 @@
 
 # Configuration
 APP_DIR="/home/danielfb/gt/mayor"
-LOG_FILE="~/trip-app/trip-app.log"
+LOG_DIR="~/trip-app"
+LOG_FILE="${LOG_DIR}/trip-app.log"
 
-# Ensure directory exists
-mkdir -p "$APP_DIR" || exit 1
+# Ensure directories exist
+mkdir -p "$LOG_DIR" || exit 1
 
 # Start Flask server with logging
-echo "🚀 Starting Trip App server..." >> "$LOG_FILE"
+echo "🚀 Starting Trip App server on port 5000..." >> "$LOG_FILE"
 
 cd "$APP_DIR" || exit 1
 
@@ -20,10 +21,10 @@ cd "$APP_DIR" || exit 1
 python3 server.py >> "$LOG_FILE" 2>&1 &
 
 # Log success
-echo "✅ Trip App server is running (PID: $!)" >> "$LOG_FILE"
+echo "✅ Trip App server is running (PID: $!) on port 5000" >> "$LOG_FILE"
 
 # Optional: Add a sleep to prevent immediate exit
 sleep 1
 
-# Optional: Show log file location
+# Show log file location
 echo "📄 Log file: $LOG_FILE"
